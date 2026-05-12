@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>E-Voting Dashboard</title>
+
+    <!-- Hilangkan favicon error -->
+    <link rel="icon" href="data:,">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Chart JS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- HEADER -->
+        <div class="header">
+
+            <div>
+
+                <h1>
+                    E-VOTING <span>DASHBOARD</span>
+                </h1>
+
+                <p class="subtitle">
+                    Sistem Pemilihan Digital Modern
+                </p>
+
+            </div>
+
+            <div class="badge">
+                ONLINE
+            </div>
+
+        </div>
+
+        <!-- STATISTIK -->
+        <div class="stats-grid">
+
+            <div class="stat-card">
+
+                <h3>Total Pemilih</h3>
+
+                <h2 id="totalPemilih">
+                    0
+                </h2>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h3>Total Kandidat</h3>
+
+                <h2 id="totalKandidat">
+                    0
+                </h2>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h3>Total Suara</h3>
+
+                <h2 id="totalSuara">
+                    0
+                </h2>
+
+            </div>
+
+        </div>
+
+        <!-- GRID UTAMA -->
+        <div class="main-grid">
+
+            <!-- REGISTRASI -->
+            <div class="card">
+
+                <h2>🧑 Registrasi</h2>
+
+                <input
+                    type="text"
+                    id="voterName"
+                    placeholder="Masukkan nama pemilih"
+                >
+
+                <button onclick="tambahPemilih()">
+                    Tambah Pemilih
+                </button>
+
+                <input
+                    type="text"
+                    id="candidateName"
+                    placeholder="Masukkan nama kandidat"
+                >
+
+                <button
+                    class="green"
+                    onclick="tambahKandidat()"
+                >
+                    Tambah Kandidat
+                </button>
+
+            </div>
+
+            <!-- BILIK SUARA -->
+            <div class="card">
+
+                <h2>🗳️ Bilik Suara</h2>
+
+                <select id="voterSelect">
+
+                    <option value="">
+                        -- Pilih Pemilih --
+                    </option>
+
+                </select>
+
+                <select id="candidateSelect">
+
+                    <option value="">
+                        -- Pilih Kandidat --
+                    </option>
+
+                </select>
+
+                <button
+                    class="vote"
+                    onclick="vote()"
+                >
+                    KIRIM SUARA
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- DASHBOARD -->
+        <div class="dashboard-grid">
+
+            <!-- HASIL -->
+            <div class="card">
+
+                <h2>📊 Hasil Voting</h2>
+
+                <div id="hasilVoting"></div>
+
+            </div>
+
+            <!-- GRAFIK -->
+            <div class="card">
+
+                <h2>📈 Grafik Voting</h2>
+
+                <canvas id="voteChart"></canvas>
+
+            </div>
+
+        </div>
+
+        <!-- RIWAYAT -->
+        <div class="card history-card">
+
+            <h2>📝 Riwayat Aktivitas</h2>
+
+            <div id="historyList">
+
+                <div class="history-item">
+                    Belum ada aktivitas voting
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script src="js/voting.js"></script>
+
+</body>
+</html>
